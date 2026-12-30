@@ -59,23 +59,24 @@ const rise = (delay = 0) => ({
         :transition="{ duration: 0.9, delay: 0.15, ease }"
       >
         <div class="portrait">
-          <div class="ring" aria-hidden="true" />
+          <svg class="trace" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="trace-gradient" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+                <stop class="trace-start" offset="0" />
+                <stop class="trace-end" offset="1" />
+              </linearGradient>
+            </defs>
+            <path class="trace-base" d="M44 4H356L396 44V356L356 396H44L4 356V44Z" />
+            <path class="trace-line" d="M4 190V44L44 4H230M396 210V356L356 396H170" />
+            <g class="trace-nodes">
+              <circle cx="4" cy="190" r="4" />
+              <circle cx="230" cy="4" r="4" />
+              <circle cx="396" cy="210" r="4" />
+              <circle cx="170" cy="396" r="4" />
+            </g>
+          </svg>
           <img :src="myPhoto" alt="Tibebu E. - Full-Stack PHP Developer" />
         </div>
-        <motion.div
-          class="float-chip chip-a"
-          :animate="{ y: [0, -8, 0] }"
-          :transition="{ duration: 5, repeat: Infinity, ease: 'easeInOut' }"
-        >
-          <span class="dot-l" /> Laravel
-        </motion.div>
-        <motion.div
-          class="float-chip chip-b"
-          :animate="{ y: [0, 8, 0] }"
-          :transition="{ duration: 6, repeat: Infinity, ease: 'easeInOut' }"
-        >
-          <span class="dot-v" /> Vue.js
-        </motion.div>
       </motion.div>
     </div>
 
@@ -192,12 +193,37 @@ const rise = (delay = 0) => ({
   box-shadow: 0 30px 80px -30px var(--accent);
 }
 
-.ring {
+/* Circuit-style border line. Kept static: endless animations here kept phones redrawing. */
+.trace {
   position: absolute;
-  inset: -18px;
-  border-radius: 48px;
-  border: 1px dashed var(--border-strong);
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  overflow: visible;
   pointer-events: none;
+}
+
+.trace-base {
+  stroke: var(--border-strong);
+}
+
+.trace-line {
+  stroke: url(#trace-gradient);
+  stroke-width: 2;
+}
+
+.trace-start {
+  stop-color: var(--accent);
+}
+
+.trace-end {
+  stop-color: var(--accent-2);
+}
+
+.trace-nodes {
+  fill: var(--bg);
+  stroke: url(#trace-gradient);
+  stroke-width: 2;
 }
 
 .portrait img {
@@ -205,46 +231,6 @@ const rise = (delay = 0) => ({
   height: 100%;
   object-fit: cover;
   border-radius: 30px;
-}
-
-.float-chip {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  background: color-mix(in oklab, var(--surface-solid) 85%, transparent);
-  border: 1px solid var(--border-strong);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow);
-}
-
-.chip-a {
-  top: 14%;
-  left: -38px;
-}
-
-.chip-b {
-  bottom: 12%;
-  right: -30px;
-}
-
-.dot-l,
-.dot-v {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-}
-
-.dot-l {
-  background: #ff2d20;
-}
-
-.dot-v {
-  background: #42b883;
 }
 
 /* Pillars */
@@ -294,14 +280,6 @@ const rise = (delay = 0) => ({
 @media (max-width: 640px) {
   .hero {
     padding-top: 28px;
-  }
-
-  .chip-a {
-    left: -24px;
-  }
-
-  .chip-b {
-    right: -20px;
   }
 }
 </style>
