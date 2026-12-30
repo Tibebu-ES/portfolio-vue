@@ -175,7 +175,7 @@ export const portfolio = {
                 'Made the customer app installable, with saved orders and menus available offline',
             ],
             links: {
-                demo: 'https://mayadelivery.tibebu.net/?lang=en',
+                demo: 'https://mayadelivery.com/?lang=en',
             },
             cover_photo: 'mayaDelivery.png',
         },
