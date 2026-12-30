@@ -202,15 +202,7 @@ main.container {
     inset: -4px;
     border-radius: inherit;
     background: #22c55e;
-    opacity: 0.35;
-    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ping {
-    75%, 100% {
-        transform: scale(2);
-        opacity: 0;
-    }
+    opacity: 0.25;
 }
 
 /* Layout */
@@ -281,6 +273,15 @@ main.container {
 @media (max-width: 640px) {
     .card.pad {
         padding: 20px;
+    }
+}
+
+/* Blur is re-rendered on every scrolled frame, which is costly on phones */
+@media (hover: none) and (pointer: coarse) {
+    .card,
+    .btn,
+    .badge {
+        backdrop-filter: none;
     }
 }
 
