@@ -36,3 +36,13 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Request form
+
+The form in the contact section posts to `/contact.php` (in `public/`), which sends each request to Telegram. The site has to be hosted with PHP 8.1 or newer for this to work.
+
+Set it up once on the server: copy `contact-config.example.php` to `contact-config.php` one level above the website folder, and fill in the Telegram bot token and chat id. The `contact-config.php` used by mayatechplus.com works here too. Until that file exists, the form shows an error with the email address.
+
+Requests are also saved in `contact-data/messages.log`, next to the config file. The form has a hidden spam trap, rejects requests sent within 4 seconds of opening the page (kept in `contact-data/blocked.log`), and allows 5 requests per visitor per hour.
+
+`npm run dev` does not run PHP. To try the form locally, run `npm run build` and then `php -S localhost:8000 -t dist`.

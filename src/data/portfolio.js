@@ -20,7 +20,7 @@ export const portfolio = {
     links: {
         github: 'https://github.com/Tibebu-ES',
         linkedin: 'https://www.linkedin.com/in/tibebu-eneyew/',
-        email: 'mailto:tibebuenyew@gmail.com',
+        email: 'mailto:admin@tibebu.net',
         resume: '/resume.pdf',
     },
     about:
@@ -194,7 +194,7 @@ export const portfolio = {
     contact: {
         title: "Let's build something solid",
         blurb:
-            "Have a role or a project in mind? Send a message with a bit of context and what success looks like. I'll reply with next steps.",
+            "Have a role or a project in mind? Fill in the form with a bit of context and what success looks like. I'll reply with next steps.",
         primaryCtaLabel: 'Email me',
         secondaryCtaLabel: 'View GitHub',
     },
