@@ -1,4 +1,5 @@
 <script setup>
+import RequestForm from '@/components/RequestForm.vue'
 import { Mail, Github, Linkedin, Check, Clock } from 'lucide-vue-next'
 
 defineProps({
@@ -22,11 +23,7 @@ const checklist = [
       <h3 class="h3">{{ contact.title }}</h3>
       <p class="text">{{ contact.blurb }}</p>
 
-      <div class="cta">
-        <a class="btn primary" :href="links.email" aria-label="Send an email to Tibebu E."><Mail /> Email me</a>
-        <a class="btn" :href="links.github" target="_blank" rel="noopener" aria-label="Visit Tibebu E.'s GitHub profile"><Github /> GitHub</a>
-        <a class="btn" :href="links.linkedin" target="_blank" rel="noopener" aria-label="Visit Tibebu E.'s LinkedIn profile"><Linkedin /> LinkedIn</a>
-      </div>
+      <RequestForm :email-href="links.email" />
     </div>
 
     <div class="side">
@@ -37,6 +34,12 @@ const checklist = [
         </li>
       </ul>
       <span class="badge"><Clock class="clock" /> Typically replies within 24–48h</span>
+
+      <div class="cta">
+        <a class="btn" :href="links.email" aria-label="Send an email to Tibebu E."><Mail /> {{ links.email.replace('mailto:', '') }}</a>
+        <a class="btn" :href="links.github" target="_blank" rel="noopener" aria-label="Visit Tibebu E.'s GitHub profile"><Github /> GitHub</a>
+        <a class="btn" :href="links.linkedin" target="_blank" rel="noopener" aria-label="Visit Tibebu E.'s LinkedIn profile"><Linkedin /> LinkedIn</a>
+      </div>
     </div>
   </div>
 </template>
@@ -89,6 +92,7 @@ const checklist = [
 }
 
 .cta {
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
