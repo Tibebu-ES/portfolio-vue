@@ -116,6 +116,24 @@ export const portfolio = {
             cover_photo: 'team2bookAI.png',
         },
         {
+            title: 'YegnaCal',
+            description:
+                'A shared calendar app for teams, clubs and rotas that I designed and built. Each calendar is split into color-coded sub-calendars for people, rooms or teams, and shared with a link, so people can view or edit it without an account. It includes a public REST API and an installable mobile app.',
+            stack: ['Laravel', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'MySQL', 'PWA'],
+            achievements: [
+                'Built the whole product: Laravel API, Vue 3 web app and installable mobile app (PWA) with offline viewing',
+                'Designed a public REST API compatible with the Teamup API, with developer keys, rate limits and OpenAPI docs',
+                'Implemented recurring events across time zones, with overlap prevention and undo',
+                'Added sharing links with per-sub-calendar roles and optional passwords',
+                'Built ten calendar views, including scheduler, timeline and table',
+                'Added signed webhooks with automatic retries, event signups and website embedding',
+            ],
+            links: {
+                demo: 'https://yegnacal.com',
+            },
+            cover_photo: 'yegnacal.png',
+        },
+        {
             title: 'PPCAssist',
             description:
                 'Multi-tenant admin dashboard with role-based access, audit logs, and analytics widgets.',
