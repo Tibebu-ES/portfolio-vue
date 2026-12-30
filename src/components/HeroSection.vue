@@ -77,12 +77,6 @@ const rise = (delay = 0) => ({
           </svg>
           <img :src="myPhoto" alt="Tibebu E. - Full-Stack PHP Developer" />
         </div>
-        <div class="float-chip chip-a">
-          <span class="dot-l" /> Laravel
-        </div>
-        <div class="float-chip chip-b">
-          <span class="dot-v" /> Vue.js
-        </div>
       </motion.div>
     </div>
 
@@ -239,45 +233,6 @@ const rise = (delay = 0) => ({
   border-radius: 30px;
 }
 
-.float-chip {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--surface-solid);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow);
-}
-
-.chip-a {
-  top: 14%;
-  left: -38px;
-}
-
-.chip-b {
-  bottom: 12%;
-  right: -30px;
-}
-
-.dot-l,
-.dot-v {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-}
-
-.dot-l {
-  background: #ff2d20;
-}
-
-.dot-v {
-  background: #42b883;
-}
-
 /* Pillars */
 .pillars {
   display: grid;
@@ -325,14 +280,6 @@ const rise = (delay = 0) => ({
 @media (max-width: 640px) {
   .hero {
     padding-top: 28px;
-  }
-
-  .chip-a {
-    left: -24px;
-  }
-
-  .chip-b {
-    right: -20px;
   }
 }
 </style>
