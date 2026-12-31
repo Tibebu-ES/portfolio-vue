@@ -162,14 +162,23 @@ export const portfolio = {
             cover_photo: 'migrainePatientsConsultation.png',
         },
         {
-            title: 'Task Manager APP',
+            title: 'Maya Delivery',
             description:
-                'A simple Task Management app with user authentication, task organization, and status tracking. The App allow users to create, update, delete, and categorize tasks with deadlines and priorities. Dashboard with summary ( the number of task by status and priority ) and a line chart to display the number of tasks completed in each month. ',
-            stack: ['Laravel', 'Livewire', 'Alpine.js'],
+                'A food and parcel delivery platform for Bahir Dar, Ethiopia, and a Maya Technology Plus product. Customers order from local restaurants or send a parcel across town, then follow each step until the rider arrives. One Laravel API serves four apps, for customers, riders, restaurants and dispatch, in Amharic and English.',
+            stack: ['Laravel', 'Vue 3', 'Tailwind CSS', 'MySQL', 'Redis', 'WebSockets', 'PWA'],
+            achievements: [
+                'Built four Vue 3 apps on one Laravel API: customer, rider, restaurant and admin/dispatch',
+                'Implemented automatic rider assignment that offers each job to nearby riders and hands over to dispatch when nobody accepts',
+                'Added real-time updates for dispatch, restaurants and riders with Laravel Reverb, plus order tracking and a delivery code for customers',
+                'Built bank-transfer and cash payments, with receipt checks and a staff review queue',
+                'Added push notifications so riders and restaurants get new jobs on a locked phone',
+                'Made the customer app installable, with saved orders and menus available offline',
+            ],
             links: {
-                repo: 'https://github.com/Tibebu-ES/task-manager',
+                demo: 'https://mayadelivery.com/?lang=en',
             },
-        }
+            cover_photo: 'mayaDelivery.png',
+        },
     ],
     experience: [
         {
